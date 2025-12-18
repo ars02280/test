@@ -3,6 +3,18 @@
 void main() {
   //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
   // to see how IntelliJ IDEA suggests fixing it.
+ class Student  {
+     private int id;
+     private double gpa;
+     private int credits;
+     private String major;
+     private String name;
+
+
+
+    };
+
+
   IO.println(String.format("Hello and welcome!"));
 
   for (int i = 1; i <= 5; i++) {
