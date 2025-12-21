@@ -11,8 +11,28 @@ void main() {
      private String name;
 
 
+     public void addCredits(int c){
+          this.credits += c ;
+     }
+     public void updateGPA(double newGPA){
+         this.gpa = newGPA;
+     }
+    public boolean isHonors(){
+         if (this.gpa >= 3.5){
+             return true;
+         }
+         else  {
 
-    };
+             return false;
+         }
+    }
+    public String toString(){
+         return "Student{ " +this.name + " major: " + this.major + " credits: " + this.credits + " gpa: " + this.gpa + "}";
+    }
+
+
+
+    }
 
 
   IO.println(String.format("Hello and welcome!"));
