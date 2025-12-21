@@ -63,7 +63,7 @@
 
     @Override
     public String toString(){
-         return "Student{ " +this.name + " major: " + this.major + " credits: " + this.credits + " gpa: " + this.gpa + "}";
+         return "Student{ " +this.name   + " major: " + this.major + " credits: " + this.credits + " gpa: " + this.gpa + "}";
     }
 
 
