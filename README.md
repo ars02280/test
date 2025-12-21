@@ -20,6 +20,7 @@ Accepts name, id, major
 
 Methods:
   Getters and setters 
+
   addCredits(int c)`– increases credits
   updateGPA(double newGPA) – sets GPA
   isHonors() true if GPA ≥ 3.5
@@ -56,7 +57,7 @@ Compile all files:
    
 
 D.Screenshots 
-<img width="1280" height="693" alt="image" src="https://github.com/user-attachments/assets/8e245186-d110-43e2-9d92-57f5e0c59bd1" />
+<img width="1920" height="1040" alt="test – Main java 22 12 2025 00_28_27" src="https://github.com/user-attachments/assets/2dd6b3e5-51d4-47eb-ad54-5e7b951c4d4f" />
 
 E.
  I have learned about classes and objects and how to work with them in OOP languages as Java.
