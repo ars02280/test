@@ -1,46 +1,70 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
- class Student  {
-     private int id;
-     private double gpa;
-     private int credits;
-     private String major;
-     private String name;
+public class Main {
 
+    public static void main(String[] args) {
 
-     public void addCredits(int c){
-          this.credits += c ;
-     }
-     public void updateGPA(double newGPA){
-         this.gpa = newGPA;
-     }
-    public boolean isHonors(){
-         if (this.gpa >= 3.5){
-             return true;
-         }
-         else  {
+        Student[] students = new Student[5];
 
-             return false;
-         }
+        students[0] = new Student("Ars Bog", 1, "SE");
+        students[1] = new Student("Bob Tate", 2, "DJ");
+        students[2] = new Student("Alibi Adi", 3, "SE");
+        students[3] = new Student("Magjan Echo", 4, "CS");
+        students[4] = new Student("Emma Black", 5, "CS");
+
+        students[0].updateGPA(3.9);
+        students[0].addCredits(90);
+
+        students[1].updateGPA(3.2);
+        students[1].addCredits(60);
+
+        students[2].updateGPA(3.7);
+        students[2].addCredits(75);
+
+        students[3].updateGPA(2.9);
+        students[3].addCredits(45);
+
+        students[4].updateGPA(3.6);
+        students[4].addCredits(80);
+
+        for (Student s : students) {
+            System.out.println(s);
+        }
+
+        Course course = new Course("Object-Oriented Programming", "Miss Jane", 5);
+        for (int i = 0; i < students.length; i++) {
+            course.addStudent(students[i], i);
+        }
+
+        System.out.println("\nCourse Average GPA: " + course.courseAverageGPA());
+        System.out.println("Highest Credit Student: " + course.highestCreditStudent());
+        System.out.println("\nTop Student: " + getTopStudent(students));
+        System.out.println("Honors Count: " + countHonors(students));
+        System.out.println("Total Credits: " + totalCredits(students));
     }
-    @Override
-    public String toString(){
-         return "Student{ " +this.name + " major: " + this.major + " credits: " + this.credits + " gpa: " + this.gpa + "}";
+
+    public static Student getTopStudent(Student[] arr) {
+        Student top = null;
+        for (Student s : arr) {
+            if (top == null || s.getGpa() > top.getGpa()) {
+                top = s;
+            }
+        }
+        return top;
+    }
+    public static int countHonors(Student[] arr) {
+        int count = 0;
+        for (Student s : arr) {
+            if (s.isHonors()) {
+                count++;
+            }
+        }
+        return count;
     }
 
-
-
+    public static int totalCredits(Student[] arr) {
+        int sum = 0;
+        for (Student s : arr) {
+            sum += s.getCredits();
+        }
+        return sum;
     }
-
-
-  IO.println(String.format("Hello and welcome!"));
-
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
 }
